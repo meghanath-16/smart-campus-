@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPulse — Smart Campus Solution</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">CampusPulse</div>
+          <div class="brand-sub">Smart Campus Portal</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-tab="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-tab="rooms">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg>
+          <span>Rooms &amp; Labs</span>
+        </button>
+        <button class="nav-item" data-tab="issues">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Maintenance</span>
+          <span class="nav-badge" id="navOpenIssuesBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-tab="notices">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Notices</span>
+        </button>
+        <button class="nav-item" data-tab="sensors">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Energy &amp; IoT</span>
+        </button>
+        <button class="nav-item" data-tab="transport">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="11" rx="2"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M6 11h12M8 6V4h8v2" stroke-linecap="round"/></svg>
+          <span>Transport &amp; Parking</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="dot live"></span>
+          <span>API Connected</span>
+        </div>
+        <p class="footer-note">Demo data stored locally in <code>data/campus.json</code></p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Campus Overview</h1>
+          <p id="pageSubtitle" class="subtitle">Real-time snapshot of rooms, energy, maintenance, and mobility.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="date-chip" id="todayLabel"></span>
+          <button class="btn btn-secondary" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn btn-primary" id="quickBookBtn" type="button">+ Book Room</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- OVERVIEW TAB -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="split-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Power Demand vs Solar Generation</h2>
+                  <p class="muted">Campus microgrid telemetry (kW)</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="overviewSimBtn" type="button">Simulate Tick</button>
+              </div>
+              <div id="energyChart" class="chart-wrap"></div>
+              <div class="chart-legend">
+                <span><i class="legend-dot grid"></i>Grid Load (kW)</span>
+                <span><i class="legend-dot solar"></i>Solar Output (kW)</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Latest Notices</h2>
+                  <p class="muted">Pinned campus announcements</p>
+                </div>
+                <button class="link-btn" data-goto="notices" type="button">View all</button>
+              </div>
+              <div id="overviewNotices" class="stack-list"></div>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Building Comfort &amp; Load</h2>
+                  <p class="muted">Live occupancy and CO₂ air quality</p>
+                </div>
+                <button class="link-btn" data-goto="sensors" type="button">Open IoT</button>
+              </div>
+              <div id="overviewSensors" class="sensor-compact-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Recent Maintenance Tickets</h2>
+                  <p class="muted">Latest issues reported by students &amp; staff</p>
+                </div>
+                <button class="link-btn" data-goto="issues" type="button">Manage</button>
+              </div>
+              <div id="overviewIssues" class="stack-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ROOMS TAB -->
+        <section class="tab-panel" id="tab-rooms">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="field-inline">
+                <span>Date</span>
+                <input type="date" id="roomDateFilter" />
+              </label>
+              <select id="roomTypeFilter" aria-label="Filter room type">
+                <option value="All">All Room Types</option>
+                <option value="Lecture Hall">Lecture Hall</option>
+                <option value="Computer Lab">Computer Lab</option>
+                <option value="Study Room">Study Room</option>
+                <option value="Seminar Room">Seminar Room</option>
+                <option value="Auditorium">Auditorium</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="openBookingModalBtn" type="button">+ New Reservation</button>
+          </div>
+
+          <div class="room-grid" id="roomsGrid"></div>
+
+          <article class="card mt-20">
+            <div class="card-header">
+              <div>
+                <h2>Upcoming Reservations</h2>
+                <p class="muted">Cancel anytime to release a slot back to campus.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Room</th>
+                    <th>Date &amp; Slot</th>
+                    <th>Purpose</th>
+                    <th>Booked By</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ISSUES TAB -->
+        <section class="tab-panel" id="tab-issues">
+          <div class="split-grid sidebar-form-grid">
+            <article class="card">
+              <div class="card-header">
+                <h2>Report an Issue</h2>
+                <p class="muted">Send a ticket directly to Facilities &amp; IT.</p>
+              </div>
+              <form id="issueForm" class="form-stack">
+                <label class="field">
+                  <span>Issue Title *</span>
+                  <input type="text" id="issueTitle" placeholder="e.g., AC not cooling in Lab 204" required maxlength="100" />
+                </label>
+                <label class="field">
+                  <span>Location *</span>
+                  <input type="text" id="issueLocation" placeholder="e.g., Engineering Wing · 204" required maxlength="100" />
+                </label>
+                <div class="form-row">
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="issueCategory">
+                      <option>Equipment</option>
+                      <option>Network</option>
+                      <option>Electrical</option>
+                      <option>HVAC</option>
+                      <option>Plumbing</option>
+                      <option>Safety</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Priority</span>
+                    <select id="issuePriority">
+                      <option>Low</option>
+                      <option selected>Medium</option>
+                      <option>High</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Reported By</span>
+                  <input type="text" id="issueReporter" placeholder="Your name or department" maxlength="80" />
+                </label>
+                <label class="field">
+                  <span>Details</span>
+                  <textarea id="issueDescription" rows="3" placeholder="Briefly describe what happened..." maxlength="400"></textarea>
+                </label>
+                <button class="btn btn-primary btn-full" type="submit">Submit Ticket</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Maintenance Queue</h2>
+                  <p class="muted">Update ticket status as teams respond.</p>
+                </div>
+                <select id="issueStatusFilter" aria-label="Filter ticket status">
+                  <option value="">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              <div id="issuesList" class="stack-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- NOTICES TAB -->
+        <section class="tab-panel" id="tab-notices">
+          <div class="split-grid sidebar-form-grid">
+            <article class="card">
+              <div class="card-header">
+                <h2>Publish Notice</h2>
+                <p class="muted">Share alerts, events, or academic updates.</p>
+              </div>
+              <form id="noticeForm" class="form-stack">
+                <label class="field">
+                  <span>Headline *</span>
+                  <input type="text" id="noticeTitle" placeholder="e.g., Library closed for maintenance" required maxlength="100" />
+                </label>
+                <div class="form-row">
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="noticeCategory">
+                      <option>Academic</option>
+                      <option>Event</option>
+                      <option>Safety</option>
+                      <option>Transport</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Posted By</span>
+                    <input type="text" id="noticeAuthor" placeholder="Campus Admin" maxlength="80" />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Message *</span>
+                  <textarea id="noticeBody" rows="4" placeholder="Write the full announcement..." required maxlength="500"></textarea>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="noticePinned" />
+                  <span>Pin this notice to the top</span>
+                </label>
+                <button class="btn btn-primary btn-full" type="submit">Post Notice</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Campus Bulletin Board</h2>
+                  <p class="muted">Pinned items always stay at the top.</p>
+                </div>
+              </div>
+              <div id="noticesList" class="stack-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SENSORS TAB -->
+        <section class="tab-panel" id="tab-sensors">
+          <div class="toolbar">
+            <div>
+              <p class="muted" id="sensorTimestamp">Last updated just now</p>
+            </div>
+            <button class="btn btn-primary" id="simulateSensorsBtn" type="button">Simulate Sensor Reading</button>
+          </div>
+          <div class="sensor-grid" id="sensorsGrid"></div>
+        </section>
+
+        <!-- TRANSPORT TAB -->
+        <section class="tab-panel" id="tab-transport">
+          <h2 class="section-heading">Smart Parking Occupancy</h2>
+          <div class="parking-grid" id="parkingGrid"></div>
+
+          <h2 class="section-heading mt-20">Electric Shuttle Schedule</h2>
+          <div class="shuttle-grid" id="shuttleGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Room Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal-header">
+        <h2 id="bookingModalTitle">Reserve a Room or Lab</h2>
+        <button class="icon-close" id="closeBookingModalBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="bookingForm" class="form-stack">
+        <label class="field">
+          <span>Room *</span>
+          <select id="bookingRoomId" required></select>
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>Date *</span>
+            <input type="date" id="bookingDate" required />
+          </label>
+          <label class="field">
+            <span>Time Slot *</span>
+            <select id="bookingSlot" required></select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Your Name *</span>
+            <input type="text" id="bookingName" placeholder="e.g., Riya Sharma" required maxlength="80" />
+          </label>
+          <label class="field">
+            <span>Department / Club</span>
+            <input type="text" id="bookingDept" placeholder="e.g., Robotics Club" maxlength="80" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Purpose *</span>
+          <input type="text" id="bookingPurpose" placeholder="e.g., Sprint Demo & Review" required maxlength="120" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="cancelBookingModalBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

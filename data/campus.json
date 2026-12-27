@@ -1,0 +1,329 @@
+{
+  "rooms": [
+    {
+      "id": "room-a101",
+      "name": "Lecture Hall A-101",
+      "building": "Academic Block A",
+      "type": "Lecture Hall",
+      "capacity": 120,
+      "amenities": [
+        "4K Projector",
+        "Smart Board",
+        "Mic System",
+        "AC"
+      ]
+    },
+    {
+      "id": "room-cs204",
+      "name": "AI & Systems Lab 204",
+      "building": "Engineering Wing",
+      "type": "Computer Lab",
+      "capacity": 48,
+      "amenities": [
+        "48 Workstations",
+        "Dual Monitors",
+        "Gigabit LAN",
+        "AC"
+      ]
+    },
+    {
+      "id": "room-lib3",
+      "name": "Collaborative Pod L-3",
+      "building": "Central Library",
+      "type": "Study Room",
+      "capacity": 10,
+      "amenities": [
+        "Whiteboard",
+        "TV Cast",
+        "Quiet Zone"
+      ]
+    },
+    {
+      "id": "room-bio112",
+      "name": "Smart Seminar B-112",
+      "building": "Science Complex",
+      "type": "Seminar Room",
+      "capacity": 36,
+      "amenities": [
+        "Video Conferencing",
+        "Projector",
+        "Acoustic Panels"
+      ]
+    },
+    {
+      "id": "room-aud1",
+      "name": "Main Auditorium",
+      "building": "Innovation Center",
+      "type": "Auditorium",
+      "capacity": 320,
+      "amenities": [
+        "Stage Lighting",
+        "Live Stream Rig",
+        "PA System",
+        "AC"
+      ]
+    },
+    {
+      "id": "room-lib5",
+      "name": "Research Booth L-5",
+      "building": "Central Library",
+      "type": "Study Room",
+      "capacity": 6,
+      "amenities": [
+        "Whiteboard",
+        "USB-C Hub",
+        "Power Dock"
+      ]
+    }
+  ],
+  "bookings": [
+    {
+      "id": "bk-1001",
+      "roomId": "room-a101",
+      "bookedBy": "Dr. Priya Nair",
+      "department": "Computer Science",
+      "purpose": "Data Structures & Algorithms",
+      "date": "2026-12-27",
+      "slot": "09:00 - 10:30",
+      "createdAt": "2026-12-27T09:27:37.267Z"
+    },
+    {
+      "id": "bk-1002",
+      "roomId": "room-cs204",
+      "bookedBy": "Prof. Daniel Kim",
+      "department": "AI Engineering",
+      "purpose": "Embedded IoT Workshop",
+      "date": "2026-12-27",
+      "slot": "10:45 - 12:15",
+      "createdAt": "2026-12-27T09:27:37.267Z"
+    },
+    {
+      "id": "bk-1003",
+      "roomId": "room-lib3",
+      "bookedBy": "Aarav Mehta",
+      "department": "Capstone Team 4",
+      "purpose": "Smart Grid Design Review",
+      "date": "2026-12-27",
+      "slot": "13:30 - 15:00",
+      "createdAt": "2026-12-27T09:27:37.267Z"
+    }
+  ],
+  "issues": [
+    {
+      "id": "iss-2001",
+      "title": "Projector HDMI port flickering",
+      "location": "Academic Block A · A-101",
+      "category": "Equipment",
+      "priority": "High",
+      "status": "Open",
+      "reportedBy": "Dr. Priya Nair",
+      "description": "Signal drops intermittently during laptop mirroring.",
+      "createdAt": "2026-12-27T06:27:37.267Z"
+    },
+    {
+      "id": "iss-2002",
+      "title": "Weak Wi-Fi signal near west aisle",
+      "location": "Central Library · Floor 2",
+      "category": "Network",
+      "priority": "Medium",
+      "status": "In Progress",
+      "reportedBy": "Maya Lin",
+      "description": "Access point AP-L2-04 keeps disconnecting student laptops.",
+      "createdAt": "2026-12-27T01:27:37.267Z"
+    },
+    {
+      "id": "iss-2003",
+      "title": "Corridor LED lights stay on after hours",
+      "location": "Engineering Wing · Floor 3",
+      "category": "Electrical",
+      "priority": "Low",
+      "status": "Resolved",
+      "reportedBy": "Campus Facilities Bot",
+      "description": "Motion sensor schedule recalibrated for 22:00 auto-dim.",
+      "createdAt": "2026-12-26T07:27:37.267Z"
+    }
+  ],
+  "notices": [
+    {
+      "id": "nt-3001",
+      "title": "Solar Microgrid Switchover Test",
+      "category": "Safety",
+      "author": "Facilities & Energy Office",
+      "body": "Planned 10-minute backup power transition for Science Complex on Friday at 06:30. Labs will remain powered via UPS.",
+      "pinned": true,
+      "createdAt": "2026-12-27T07:27:37.267Z"
+    },
+    {
+      "id": "nt-3002",
+      "title": "Annual Smart Campus Hackathon",
+      "category": "Event",
+      "author": "Innovation Club",
+      "body": "Build IoT, sustainability, or student-life prototypes this weekend in the Main Auditorium. Registration closes Thursday.",
+      "pinned": true,
+      "createdAt": "2026-12-26T21:27:37.267Z"
+    },
+    {
+      "id": "nt-3003",
+      "title": "Extended Library Hours for Midterms",
+      "category": "Academic",
+      "author": "Central Library",
+      "body": "Ground and 2nd floor study pods remain open until 00:00 daily for the next two weeks.",
+      "pinned": false,
+      "createdAt": "2026-12-26T09:27:37.267Z"
+    },
+    {
+      "id": "nt-3004",
+      "title": "Electric Shuttle Route B Frequency Update",
+      "category": "Transport",
+      "author": "Campus Mobility Desk",
+      "body": "During peak hours (08:00–10:30), EV Shuttle B now runs every 8 minutes between Hostels and Engineering Wing.",
+      "pinned": false,
+      "createdAt": "2026-12-25T17:27:37.267Z"
+    }
+  ],
+  "sensors": [
+    {
+      "id": "sen-1",
+      "building": "Academic Block A",
+      "tempC": 22.8,
+      "humidityPct": 47,
+      "occupancyPct": 74,
+      "powerKw": 42.6,
+      "co2Ppm": 680,
+      "solarKw": 18.4
+    },
+    {
+      "id": "sen-2",
+      "building": "Engineering Wing",
+      "tempC": 23.5,
+      "humidityPct": 45,
+      "occupancyPct": 86,
+      "powerKw": 68.2,
+      "co2Ppm": 845,
+      "solarKw": 24
+    },
+    {
+      "id": "sen-3",
+      "building": "Central Library",
+      "tempC": 21.9,
+      "humidityPct": 50,
+      "occupancyPct": 63,
+      "powerKw": 29.4,
+      "co2Ppm": 590,
+      "solarKw": 12.6
+    },
+    {
+      "id": "sen-4",
+      "building": "Science Complex",
+      "tempC": 22.1,
+      "humidityPct": 44,
+      "occupancyPct": 52,
+      "powerKw": 54.8,
+      "co2Ppm": 620,
+      "solarKw": 21.5
+    },
+    {
+      "id": "sen-5",
+      "building": "Innovation Center",
+      "tempC": 24.1,
+      "humidityPct": 49,
+      "occupancyPct": 38,
+      "powerKw": 21.3,
+      "co2Ppm": 510,
+      "solarKw": 15.2
+    }
+  ],
+  "energyHistory": [
+    {
+      "label": "08:00",
+      "gridKw": 118,
+      "solarKw": 24
+    },
+    {
+      "label": "10:00",
+      "gridKw": 146,
+      "solarKw": 58
+    },
+    {
+      "label": "12:00",
+      "gridKw": 132,
+      "solarKw": 89
+    },
+    {
+      "label": "14:00",
+      "gridKw": 154,
+      "solarKw": 92
+    },
+    {
+      "label": "16:00",
+      "gridKw": 142,
+      "solarKw": 64
+    },
+    {
+      "label": "18:00",
+      "gridKw": 125,
+      "solarKw": 26
+    }
+  ],
+  "parking": [
+    {
+      "id": "pk-1",
+      "name": "North Gate Lot",
+      "zone": "Main Entry",
+      "total": 80,
+      "occupied": 54,
+      "evChargers": 6
+    },
+    {
+      "id": "pk-2",
+      "name": "Science Complex Lot",
+      "zone": "West Wing",
+      "total": 50,
+      "occupied": 39,
+      "evChargers": 4
+    },
+    {
+      "id": "pk-3",
+      "name": "Library EV Hub",
+      "zone": "Central Plaza",
+      "total": 24,
+      "occupied": 11,
+      "evChargers": 12
+    },
+    {
+      "id": "pk-4",
+      "name": "Hostel South Lot",
+      "zone": "Residential",
+      "total": 60,
+      "occupied": 46,
+      "evChargers": 2
+    }
+  ],
+  "shuttles": [
+    {
+      "id": "sh-1",
+      "route": "Route A · Green Loop",
+      "stops": "Main Gate → Library → Academic A → Hostels",
+      "nextMins": 4,
+      "status": "On Time",
+      "batteryPct": 84
+    },
+    {
+      "id": "sh-2",
+      "route": "Route B · Tech Express",
+      "stops": "Hostels → Engineering Wing → Innovation Center",
+      "nextMins": 7,
+      "status": "On Time",
+      "batteryPct": 71
+    },
+    {
+      "id": "sh-3",
+      "route": "Route C · Science Link",
+      "stops": "Central Plaza → Science Complex → Sports Arena",
+      "nextMins": 14,
+      "status": "Charging",
+      "batteryPct": 48
+    }
+  ],
+  "lastSensorUpdate": "2026-12-27T09:27:37.267Z"
+}
